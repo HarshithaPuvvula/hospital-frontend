@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hospital-frontend-main
+  labels:
+    app: hospital-frontend-main
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hospital-frontend-main
+  template:
+    metadata:
+      labels:
+        app: hospital-frontend-main
+    spec:
+      containers:
+        - name: hospital-frontend-main
+          image: hospital-frontend-main:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hospital-frontend-main-svc
+spec:
+  selector:
+    app: hospital-frontend-main
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
